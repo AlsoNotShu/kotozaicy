@@ -1,0 +1,49 @@
+name: Модерация заявок
+
+# Как это работает:
+#   • Пришла новая заявка (issue с пометкой kz-submission:v1) → бот создаёт метки,
+#     вешает «на модерации» и отвечает автору.
+#   • Хозяин галереи добавляет метку «опубликовать» → бот скачивает фото из заявки,
+#     сжимает его, кладёт в assets/pins/, дописывает запись в photos-extra.js,
+#     комментирует ссылкой ?photo=<id> и закрывает заявку.
+#   • Метка «отклонено» → бот вежливо отказывает и закрывает заявку.
+#   • Если что-то пошло не так, бот пишет причину в комментарии и снимает метку
+#     «опубликовать», чтобы можно было попробовать снова.
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: moderate-submissions
+  cancel-in-progress: false
+
+jobs:
+  moderate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Забрать репозиторий
+        uses: actions/checkout@v4
+
+      - name: Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Проверить ImageMagick
+        run: |
+          if ! command -v magick >/dev/null 2>&1 && ! command -v convert >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq imagemagick
+          fi
+
+      - name: Модерация
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+        run: node .github/scripts/moderate.mjs
