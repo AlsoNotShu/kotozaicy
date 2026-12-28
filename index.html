@@ -41,6 +41,7 @@
         <a href="#gallery">Галерея</a>
         <a href="#daily">Котозайц дня</a>
         <a href="#about">О котозайцах</a>
+        <a href="#submit">Прислать своего</a>
       </nav>
 
       <div class="header-actions">
@@ -68,7 +69,7 @@
 
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> 38 пушистых фото прямо с Pinterest <span class="eyebrow-star" aria-hidden="true">✦</span></span>
+          <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> <span data-kz-total>38</span> пушистых фото · коллекция пополняется <span class="eyebrow-star" aria-hidden="true">✦</span></span>
           <h1>
             Милые <span class="hl hl-coral">котозайцы</span>&nbsp;— это <span class="word-chip chip-mint">кот</span> <span class="plus">+</span> <span class="word-chip chip-pink">заяц</span>
           </h1>
@@ -84,7 +85,7 @@
             </button>
           </div>
           <dl class="hero-stats">
-            <div><dt>38</dt><dd>пушистых фото</dd></div>
+            <div><dt data-kz-total>38</dt><dd>пушистых фото</dd></div>
             <div><dt>7</dt><dd>настроений</dd></div>
             <div><dt>∞</dt><dd>милоты</dd></div>
           </dl>
@@ -153,7 +154,7 @@
             <span class="eyebrow-plain">Галерея милоты</span>
             <h2>Выбирай своего <span class="hl hl-yellow">котозайца</span></h2>
           </div>
-          <p class="section-sub">Нажми на фото, чтобы рассмотреть поближе. Сердечко — чтобы не потерять любимчика. <span class="hand">А их тут уже целых 38!</span></p>
+          <p class="section-sub">Нажми на фото, чтобы рассмотреть поближе. Сердечко — чтобы не потерять любимчика. <span class="hand">А их тут уже целых <span data-kz-total>38</span>!</span></p>
         </div>
 
         <div class="gallery-bar reveal">
@@ -181,7 +182,7 @@
 
         <div class="gallery-meta">
           <p class="gallery-count" id="galleryCount" aria-live="polite">Показано 38 из 38 котозайцев</p>
-          <span class="gallery-hint" aria-hidden="true">листай и умиляйся ↓</span>
+          <a class="gallery-submit" href="#submit"><span aria-hidden="true">＋</span> Прислать своего котозайца</a>
         </div>
 
         <div class="masonry" id="masonry"></div>
@@ -311,6 +312,175 @@
         </div>
       </div>
     </section>
+
+    <!-- ======================= ПРИСЛАТЬ СВОЕГО ======================= -->
+    <section class="submit-section" id="submit">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow-plain">Пополнить коллекцию</span>
+            <h2>Пришли своего <span class="hl hl-coral">котозайца</span></h2>
+          </div>
+          <p class="section-sub">Нашёл или сгенерировал нового серого пухляша с лопоухими ушками? Загружай фото, придумывай имя и подпись — после модерации он поселится в галерее. <span class="hand">Вдруг именно твоего тут не хватает!</span></p>
+        </div>
+
+        <div class="submit-grid reveal">
+          <form class="submit-card" id="submitForm" novalidate>
+            <span class="tape tape-pink submit-tape" aria-hidden="true"></span>
+            <div class="submit-card-head">
+              <span class="submit-badge">Заявка</span>
+              <h3>Анкета котозайца</h3>
+              <p>Загрузи фото, придумай имя и пару слов о характере — остальное мы берём на себя.</p>
+            </div>
+
+            <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Загрузить фото котозайца">
+              <input type="file" id="submitFile" accept="image/jpeg,image/png,image/webp" hidden>
+              <div class="dropzone-empty" id="dropEmpty">
+                <span class="dropzone-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.2l1-1.6c.3-.5.8-.9 1.5-.9h3.6c.7 0 1.2.4 1.5.9l1 1.6h1.2A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-8Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12.5" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+                </span>
+                <strong>Перетащи фото сюда</strong>
+                <span>или нажми, чтобы выбрать · JPG, PNG или WebP до 20 МБ</span>
+              </div>
+              <div class="dropzone-filled" id="dropFilled" hidden>
+                <img id="dropPreview" alt="Превью твоего котозайца" width="160" height="160">
+                <div class="dropzone-file">
+                  <strong id="dropName"></strong>
+                  <span id="dropMeta"></span>
+                  <div class="dropzone-btns">
+                    <button class="mini-btn" type="button" id="dropReplace">Заменить</button>
+                    <button class="mini-btn mini-btn-ghost" type="button" id="dropRemove">Убрать</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="field-err" id="errPhoto" role="alert" hidden></p>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label">Имя котозайца <i>*</i></span>
+                <input id="submitTitle" type="text" maxlength="40" placeholder="Например, «Пушистый философ»" autocomplete="off" required>
+                <span class="field-hint"><span id="titleCount">0</span>/40</span>
+              </label>
+              <label class="field">
+                <span class="field-label">Настроение <i>*</i></span>
+                <span class="field-select">
+                  <select id="submitMood" required>
+                    <option value="Милота">Милота</option>
+                    <option value="Пухляши">Пухляши</option>
+                    <option value="Мемы">Мемы</option>
+                    <option value="Еда">Еда</option>
+                    <option value="Парочки">Парочки</option>
+                    <option value="Компания">Компания</option>
+                    <option value="Праздник">Праздник</option>
+                  </select>
+                </span>
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="field-label">Подпись <i>*</i></span>
+              <textarea id="submitDesc" rows="3" maxlength="160" placeholder="Опиши характер: что он любит, о чём мечтает, чем удивляет" required></textarea>
+              <span class="field-hint"><span id="descCount">0</span>/160</span>
+            </label>
+            <p class="field-err" id="errText" role="alert" hidden></p>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label">Кто прислал</span>
+                <input id="submitAuthor" type="text" maxlength="30" placeholder="Имя или ник (необязательно)" autocomplete="off">
+              </label>
+              <label class="field">
+                <span class="field-label">Ещё настроение</span>
+                <span class="field-select">
+                  <select id="submitMood2">
+                    <option value="">Без второго</option>
+                    <option value="Милота">Милота</option>
+                    <option value="Пухляши">Пухляши</option>
+                    <option value="Мемы">Мемы</option>
+                    <option value="Еда">Еда</option>
+                    <option value="Парочки">Парочки</option>
+                    <option value="Компания">Компания</option>
+                    <option value="Праздник">Праздник</option>
+                  </select>
+                </span>
+              </label>
+            </div>
+
+            <label class="check">
+              <input id="submitConsent" type="checkbox" required>
+              <span>Это настоящий <b>серый пушистый котозайец</b> с лопоухими ушами — не обычный кот, не человек и не нейросетевая жуть. Разрешаю опубликовать фото и подпись на сайте.</span>
+            </label>
+            <p class="field-err" id="errMisc" role="alert" hidden></p>
+
+            <div class="submit-actions">
+              <button class="btn btn-primary btn-lg" id="submitBtn" type="submit">
+                Отправить на модерацию
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4.5 16-4.2-6.3L4 12Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m11.3 13.7 3.4-3.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              </button>
+              <p class="submit-note">Заявка уйдёт через GitHub — понадобится бесплатный аккаунт. Фото появится в галерее только после проверки модератором.</p>
+            </div>
+
+            <div class="submit-done" id="submitDone" hidden>
+              <div class="submit-done-head">
+                <span class="submit-done-ico" aria-hidden="true">🎉</span>
+                <div>
+                  <h3 id="submitDoneTitle" tabindex="-1">Остался один шаг!</h3>
+                  <p id="submitDoneHint">Открыли GitHub в новой вкладке. Если нет — нажми кнопку ниже.</p>
+                </div>
+              </div>
+              <ol class="submit-steps">
+                <li>Во вкладке GitHub войди в аккаунт, если ещё не вошёл.</li>
+                <li><b>Поставь курсор в самое начало текста заявки и нажми <kbd>Ctrl</kbd>+<kbd>V</kbd></b> (на Mac — <kbd>⌘</kbd>+<kbd>V</kbd>): фото вставится само.</li>
+                <li>Нажми зелёную кнопку <b>Create</b> / <b>Submit new issue</b> — и заявка у модератора!</li>
+              </ol>
+              <div class="submit-done-actions">
+                <a class="btn btn-primary" id="submitGhLink" href="https://github.com/AlsoNotShu/kotozaicy/issues/new" target="_blank" rel="noopener">Открыть GitHub</a>
+                <button class="btn btn-ghost" id="submitCopyAgain" type="button">Скопировать фото ещё раз</button>
+                <a class="btn btn-ghost" id="submitDownload" download="kotozay.jpg" href="#">Скачать фото</a>
+              </div>
+              <p class="submit-done-status" id="submitCopyStatus"></p>
+            </div>
+          </form>
+
+          <aside class="submit-aside">
+            <div class="passport" id="passport" aria-hidden="true">
+              <span class="tape tape-yellow" aria-hidden="true"></span>
+              <div class="passport-photo">
+                <img id="passportImg" alt="" hidden>
+                <div class="passport-empty" id="passportEmpty">
+                  <span>🐰</span>
+                  <small>Здесь появится<br>паспорт твоего<br>котозайца</small>
+                </div>
+              </div>
+              <div class="passport-cap">
+                <strong id="passportTitle">Имя котозайца</strong>
+                <span id="passportDesc">и пара слов о характере…</span>
+                <em id="passportTags">#новенький</em>
+              </div>
+            </div>
+
+            <div class="rules-card">
+              <h3>Кого берём в галерею</h3>
+              <ul class="rules-yes">
+                <li>серого, пушистого, круглого;</li>
+                <li>с заячьими лопоухими ушками;</li>
+                <li>в хорошем качестве и без повторов;</li>
+                <li>милого, смешного или загадочного — любого!</li>
+              </ul>
+              <h4>Кого не берём</h4>
+              <ul class="rules-no">
+                <li>обычных котов, людей и других зверей;</li>
+                <li>белых и рыжих котозайцев;</li>
+                <li>мемы с текстом, арты и «страшилок» нейросетей;</li>
+                <li>фото, которые уже есть в галерее.</li>
+              </ul>
+              <p class="rules-note">Модерация ручная: если котозай настоящий — он появится в галерее в течение пары дней.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ======================= ПОДВАЛ ======================= -->
@@ -331,7 +501,7 @@
         </span>
         <span class="brand-text">Котозайцы<small>мур-прыг</small></span>
       </a>
-      <p class="footer-note">38 пушистых котозайцев · 7 настроений · 1 бесконечная милота.<br>Фото найдены на Pinterest по запросу «котозайцы» и принадлежат их авторам. Сделано с 💛 и пушистыми лапками.</p>
+      <p class="footer-note"><span data-kz-total>38</span> пушистых котозайцев · 7 настроений · 1 бесконечная милота.<br>Фото найдены на Pinterest по запросу «котозайцы» и принадлежат их авторам. Присланные посетителями фото публикуются после модерации. Сделано с 💛 и пушистыми лапками.</p>
       <a class="to-top" href="#top" aria-label="Наверх">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
@@ -382,6 +552,8 @@
   <!-- ======================= ТОСТ ======================= -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="photos-extra.js"></script>
   <script src="app.js"></script>
+  <script src="submit.js"></script>
 </body>
 </html>

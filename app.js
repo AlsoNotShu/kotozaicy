@@ -19,7 +19,7 @@
   };
 
   // Порядок в массиве — порядок показа в галерее.
-  const PHOTOS = [
+  const PHOTOS_BASE = [
     { id: 1,  file: 'ulybaka',                title: 'Улыбака',                  desc: 'Смотрит прямо в душу и улыбается во все пухлые щёчки.',                     tags: ['Милота', 'Пухляши'],   likes: 412, w: 736, h: 736 },
     { id: 53, file: 'hiryulya',               title: 'Хитрюля',                  desc: 'Щурится на солнышке и явно что-то замышляет — наверняка про морковку.',      tags: ['Мемы', 'Милота'],      likes: 388, w: 590, h: 590 },
     { id: 2,  file: 'pukhlyash',              title: 'Пухляш-неваляшка',         desc: 'Кажется, сейчас укатится — но нет, он просто крепко стоит на своих лапках.', tags: ['Пухляши', 'Милота'],   likes: 528, w: 736, h: 736 },
@@ -60,6 +60,37 @@
     { id: 26, file: 'pervyy-sneg',            title: 'Первый снег',              desc: 'Стоит в сугробе и явно не понимает, почему так холодно.',                     tags: ['Милота'],              likes: 289, w: 736, h: 813 },
   ];
 
+  // Фото, присланные посетителями и одобренные модератором (photos-extra.js).
+  function loadExtraPhotos() {
+    const raw = Array.isArray(window.KZ_EXTRA_PHOTOS) ? window.KZ_EXTRA_PHOTOS : [];
+    const seen = new Set(PHOTOS_BASE.map((p) => p.id));
+    const out = [];
+    raw.forEach((p) => {
+      if (!p || typeof p !== 'object') return;
+      const id = Number(p.id);
+      if (!Number.isFinite(id) || seen.has(id)) return;
+      if (typeof p.file !== 'string' || !/^[a-z0-9-]+$/i.test(p.file)) return;
+      if (typeof p.title !== 'string' || !p.title.trim()) return;
+      const tags = (Array.isArray(p.tags) ? p.tags : []).filter((t) => CAT_COLORS[t]);
+      if (!tags.length) tags.push('Милота');
+      const w = Number(p.w) > 0 ? Math.round(Number(p.w)) : 736;
+      const h = Number(p.h) > 0 ? Math.round(Number(p.h)) : 736;
+      seen.add(id);
+      out.push({
+        id,
+        file: p.file,
+        title: p.title.trim(),
+        desc: typeof p.desc === 'string' ? p.desc.trim() : '',
+        tags,
+        likes: Number.isFinite(Number(p.likes)) ? Math.max(0, Math.round(Number(p.likes))) : 0,
+        w,
+        h,
+      });
+    });
+    return out;
+  }
+
+  const PHOTOS = PHOTOS_BASE.concat(loadExtraPhotos());
   const TOTAL = PHOTOS.length;
   const HEART_PATH = 'M12 20.5s-7.5-4.6-9.4-9.3C1.3 7.9 3.2 4.5 6.6 4.5c2 0 3.7 1.1 4.6 2.7l.8 1.4.8-1.4c.9-1.6 2.6-2.7 4.6-2.7 3.4 0 5.3 3.4 4 6.7-1.9 4.7-9.4 9.3-9.4 9.3Z';
   const STORAGE = { likes: 'kotozaicy:likes:v1', theme: 'kotozaicy:theme', pets: 'kotozaicy:pets' };
@@ -691,12 +722,25 @@
 
   /* ---------- Старт ---------- */
 
+  function updateTotals() {
+    $$('[data-kz-total]').forEach((el) => { el.textContent = TOTAL; });
+    const meta = $('meta[name="description"]');
+    if (meta) meta.setAttribute('content', meta.getAttribute('content').replace(/\d+(?= пушистых)/, TOTAL));
+  }
+
   if (dailyDate) {
     const label = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
     dailyDate.textContent = label.replace(' г.', '');
   }
+  updateTotals();
   renderGallery();
   updateChipCounts();
   renderDaily(dailyForToday());
   updatePetCounter();
+
+  // Прямая ссылка на фото: ?photo=<id> (такие ссылки бот оставляет в заявках)
+  try {
+    const wanted = Number(new URLSearchParams(window.location.search).get('photo'));
+    if (wanted && PHOTOS.some((p) => p.id === wanted)) openLightbox(wanted);
+  } catch { /* ignore */ }
 })();
