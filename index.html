@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Котозайцы — самая милая галерея пушистых кото-зайцев 🐰</title>
+  <meta name="description" content="Котозайцы — это кот + заяц. Тёплая галерея из 38 пушистых, круглых и улыбчивых котозайцев, собранных на Pinterest.">
+  <meta name="theme-color" content="#FFF7EC">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&family=Unbounded:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/pins/ulybaka.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#gallery">Перейти к галерее</a>
+
+  <!-- ======================= ШАПКА ======================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Котозайцы — наверх">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <ellipse cx="10.5" cy="21" rx="6" ry="13.5" transform="rotate(20 10.5 21)" fill="#FFB7CE"/>
+            <ellipse cx="37.5" cy="21" rx="6" ry="13.5" transform="rotate(-20 37.5 21)" fill="#FFB7CE"/>
+            <circle cx="24" cy="26.5" r="15.5" fill="#FF7A59"/>
+            <circle cx="18" cy="25" r="2.3" fill="#2A1F35"/>
+            <circle cx="30" cy="25" r="2.3" fill="#2A1F35"/>
+            <circle cx="18.8" cy="24.2" r="0.8" fill="#fff"/>
+            <circle cx="30.8" cy="24.2" r="0.8" fill="#fff"/>
+            <path d="M21.4 30.2q2.6 3.1 5.2 0" fill="none" stroke="#2A1F35" stroke-width="1.9" stroke-linecap="round"/>
+            <ellipse cx="13.8" cy="30.6" rx="2.6" ry="1.5" fill="#FFD0DC"/>
+            <ellipse cx="34.2" cy="30.6" rx="2.6" ry="1.5" fill="#FFD0DC"/>
+          </svg>
+        </span>
+        <span class="brand-text">Котозайцы<small>мур-прыг</small></span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#gallery">Галерея</a>
+        <a href="#daily">Котозайц дня</a>
+        <a href="#about">О котозайцах</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="randomTop" type="button" aria-label="Случайный котозайец" title="Случайный котозайец">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c2 0 3.4 1 4.6 2.8l1.8 2.6c1.2 1.8 2.6 2.8 4.6 2.8H21M3 17h3.5c1.3 0 2.4-.4 3.3-1.2M14.2 9.2C15.1 8.4 16.2 8 17.5 8H21M18 4.5 21.5 8 18 11.5M18 12.5 21.5 16 18 19.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Переключить тему" title="День / ночь">
+          <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></g></svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z" fill="currentColor"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm header-cta" href="#gallery">К галерее</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================= HERO ======================= -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="blob blob-a"></span>
+        <span class="blob blob-b"></span>
+        <span class="blob blob-c"></span>
+        <span class="hero-dots"></span>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> 38 пушистых фото прямо с Pinterest <span class="eyebrow-star" aria-hidden="true">✦</span></span>
+          <h1>
+            Милые <span class="hl hl-coral">котозайцы</span>&nbsp;— это <span class="word-chip chip-mint">кот</span> <span class="plus">+</span> <span class="word-chip chip-pink">заяц</span>
+          </h1>
+          <p class="lead">Самая пушистая галерея в интернете: ушки как у зайца, характер как у кота, а милота — просто зашкаливает. Листай, умиляйся и не забудь погладить.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#gallery">
+              Смотреть галерею
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0 6-6m-6 6-6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <button class="btn btn-ghost btn-lg" id="petBtn" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="9" r="2.1" fill="currentColor"/><circle cx="12" cy="6.4" r="2.1" fill="currentColor"/><circle cx="17" cy="9" r="2.1" fill="currentColor"/><path d="M12 11c-3 0-5.4 2.2-5.4 4.7 0 1.7 1.3 2.8 3 2.8 1 0 1.7-.4 2.4-.4s1.4.4 2.4.4c1.7 0 3-1.1 3-2.8C17.4 13.2 15 11 12 11Z" fill="currentColor"/></svg>
+              Погладить
+            </button>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>38</dt><dd>пушистых фото</dd></div>
+            <div><dt>7</dt><dd>настроений</dd></div>
+            <div><dt>∞</dt><dd>милоты</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-art" id="heroArt">
+          <div class="hero-badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="badge-ring">
+              <defs><path id="badgeCircle" d="M60,60 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs>
+              <text><textPath href="#badgeCircle" startOffset="0">100% ПУШИСТО ✦ 0% ЗАБОТ ✦</textPath></text>
+            </svg>
+            <span class="badge-core">🐰</span>
+          </div>
+
+          <figure class="polaroid p-main">
+            <span class="tape tape-yellow" aria-hidden="true"></span>
+            <img src="assets/pins/ulybaka.jpg" alt="Серый пушистый котозайец улыбается во все щёчки" width="736" height="736" fetchpriority="high">
+            <figcaption>Улыбака <span class="doodle-heart" aria-hidden="true">♥</span></figcaption>
+          </figure>
+
+          <figure class="polaroid p-small p-a">
+            <span class="tape tape-pink" aria-hidden="true"></span>
+            <img src="assets/pins/pukhlyash.jpg" alt="Круглый котозайец-пухляш" width="736" height="736" loading="lazy">
+          </figure>
+
+          <figure class="polaroid p-small p-b">
+            <span class="tape tape-mint" aria-hidden="true"></span>
+            <img src="assets/pins/podruzhki.jpg" alt="Два котозайца с розовыми бантиками" width="736" height="736" loading="lazy">
+          </figure>
+
+          <figure class="polaroid p-small p-c">
+            <span class="tape tape-lav" aria-hidden="true"></span>
+            <img src="assets/pins/persikovoe-blazhenstvo.jpg" alt="Серый котозайец зажмурился от счастья с персиком в лапках" width="736" height="736" loading="lazy">
+          </figure>
+
+          <span class="sticker s1">мяу-прыг!</span>
+          <span class="sticker s2">∞ милоты</span>
+          <span class="sticker s3">🐰 + 🐱</span>
+
+          <svg class="sparkle sp1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.7 6.6 4.7 10.6 12 12-7.3 1.4-11.3 5.4-12 12-.7-6.6-4.7-10.6-12-12C7.3 10.6 11.3 6.6 12 0Z"/></svg>
+          <svg class="sparkle sp2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.7 6.6 4.7 10.6 12 12-7.3 1.4-11.3 5.4-12 12-.7-6.6-4.7-10.6-12-12C7.3 10.6 11.3 6.6 12 0Z"/></svg>
+          <svg class="sparkle sp3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.7 6.6 4.7 10.6 12 12-7.3 1.4-11.3 5.4-12 12-.7-6.6-4.7-10.6-12-12C7.3 10.6 11.3 6.6 12 0Z"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= БЕГУЩАЯ СТРОКА ======================= -->
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-band">
+        <div class="ribbon-track">
+          <div class="ribbon-group">
+            <span>мур-прыг</span><i>🐾</i><span>мяу-мяу</span><i>🥕</i><span>пушистый хвостик</span><i>🐰</i><span>уши как у зайца</span><i>🐱</i><span>характер как у кота</span><i>💛</i><span>∞ милоты</span><i>✨</i>
+          </div>
+          <div class="ribbon-group">
+            <span>мур-прыг</span><i>🐾</i><span>мяу-мяу</span><i>🥕</i><span>пушистый хвостик</span><i>🐰</i><span>уши как у зайца</span><i>🐱</i><span>характер как у кота</span><i>💛</i><span>∞ милоты</span><i>✨</i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================= ГАЛЕРЕЯ ======================= -->
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow-plain">Галерея милоты</span>
+            <h2>Выбирай своего <span class="hl hl-yellow">котозайца</span></h2>
+          </div>
+          <p class="section-sub">Нажми на фото, чтобы рассмотреть поближе. Сердечко — чтобы не потерять любимчика. <span class="hand">А их тут уже целых 38!</span></p>
+        </div>
+
+        <div class="gallery-bar reveal">
+          <div class="chips" role="group" aria-label="Фильтр по настроению">
+            <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">Все <span class="chip-n" data-n="all">38</span></button>
+            <button class="chip" type="button" data-filter="Милота" aria-pressed="false">Милота <span class="chip-n" data-n="Милота"></span></button>
+            <button class="chip" type="button" data-filter="Пухляши" aria-pressed="false">Пухляши <span class="chip-n" data-n="Пухляши"></span></button>
+            <button class="chip" type="button" data-filter="Парочки" aria-pressed="false">Парочки <span class="chip-n" data-n="Парочки"></span></button>
+            <button class="chip" type="button" data-filter="Мемы" aria-pressed="false">Мемы <span class="chip-n" data-n="Мемы"></span></button>
+            <button class="chip" type="button" data-filter="Еда" aria-pressed="false">Еда <span class="chip-n" data-n="Еда"></span></button>
+            <button class="chip" type="button" data-filter="Праздник" aria-pressed="false">Праздник <span class="chip-n" data-n="Праздник"></span></button>
+            <button class="chip" type="button" data-filter="Компания" aria-pressed="false">Компания <span class="chip-n" data-n="Компания"></span></button>
+            <button class="chip chip-heart" type="button" data-filter="liked" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.4-9.3C1.3 7.9 3.2 4.5 6.6 4.5c2 0 3.7 1.1 4.6 2.7l.8 1.4.8-1.4c.9-1.6 2.6-2.7 4.6-2.7 3.4 0 5.3 3.4 4 6.7-1.9 4.7-9.4 9.3-9.4 9.3Z" fill="currentColor"/></svg>
+              Любимчики <span class="chip-n" data-n="liked">0</span>
+            </button>
+          </div>
+
+          <label class="search" for="searchInput">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <input id="searchInput" type="search" placeholder="Найти котозайца…" autocomplete="off" aria-label="Поиск по галерее">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+        </div>
+
+        <div class="gallery-meta">
+          <p class="gallery-count" id="galleryCount" aria-live="polite">Показано 38 из 38 котозайцев</p>
+          <span class="gallery-hint" aria-hidden="true">листай и умиляйся ↓</span>
+        </div>
+
+        <div class="masonry" id="masonry"></div>
+
+        <div class="empty" id="emptyState" hidden>
+          <div class="empty-art" aria-hidden="true">🐰</div>
+          <h3>Такого котозайца мы ещё не нашли</h3>
+          <p>Попробуй другой запрос, сбрось фильтр — или погладь кого-нибудь из галереи.</p>
+          <button class="btn btn-primary" type="button" id="resetFilters">Показать всех</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= КОТОЗАЙЦ ДНЯ ======================= -->
+    <section class="daily-section" id="daily">
+      <div class="container">
+        <div class="daily reveal" id="dailyCard">
+          <div class="daily-media">
+            <span class="daily-glow" aria-hidden="true"></span>
+            <figure class="daily-frame">
+              <span class="tape tape-coral" aria-hidden="true"></span>
+              <img id="dailyImg" src="assets/pins/ulybaka.jpg" alt="" width="736" height="736" loading="lazy" decoding="async">
+            </figure>
+            <span class="daily-stamp" aria-hidden="true">выбор<br>дня</span>
+          </div>
+          <div class="daily-info">
+            <span class="eyebrow-plain">Котозайц дня <span class="eyebrow-sep" aria-hidden="true">✦</span> <span id="dailyDate"></span></span>
+            <h2 id="dailyTitle">Улыбака</h2>
+            <p id="dailyDesc">Смотрит прямо в душу и улыбается во все пухлые щёчки.</p>
+            <div class="daily-tags" id="dailyTags"></div>
+            <div class="daily-actions">
+              <button class="btn btn-primary btn-lg" id="dailyOpen" type="button">
+                Открыть фото
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="btn btn-ghost btn-lg" id="dailyShuffle" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c2 0 3.4 1 4.6 2.8l1.8 2.6c1.2 1.8 2.6 2.8 4.6 2.8H21M3 17h3.5c1.3 0 2.4-.4 3.3-1.2M14.2 9.2C15.1 8.4 16.2 8 17.5 8H21M18 4.5 21.5 8 18 11.5M18 12.5 21.5 16 18 19.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Другой
+              </button>
+              <button class="btn btn-ghost btn-lg btn-icon daily-like" id="dailyLike" type="button" aria-pressed="false" aria-label="Добавить в любимчики">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.4-9.3C1.3 7.9 3.2 4.5 6.6 4.5c2 0 3.7 1.1 4.6 2.7l.8 1.4.8-1.4c.9-1.6 2.6-2.7 4.6-2.7 3.4 0 5.3 3.4 4 6.7-1.9 4.7-9.4 9.3-9.4 9.3Z" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= О КОТОЗАЙЦАХ ======================= -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="section-head section-head-center reveal">
+          <div>
+            <span class="eyebrow-plain">Немного науки</span>
+            <h2>Что мы знаем о <span class="hl hl-lav">котозайцах</span></h2>
+          </div>
+          <p class="section-sub">Короткий путеводитель по уходу, кормлению и обращению с этими пушистыми существами.</p>
+        </div>
+
+        <div class="facts">
+          <article class="fact fact-pink reveal">
+            <span class="fact-num" aria-hidden="true">01</span>
+            <span class="fact-emoji" aria-hidden="true">🐰🐱</span>
+            <h3>Кто это вообще?</h3>
+            <p>Котозаяц (он же каббит, он же мур-прыг) — наполовину кот, наполовину заяц. Уши — заячьи, взгляд — кошачий, а сердце — одно сплошное «мяу».</p>
+          </article>
+          <article class="fact fact-yellow reveal">
+            <span class="fact-num" aria-hidden="true">02</span>
+            <span class="fact-emoji" aria-hidden="true">🥕</span>
+            <h3>Чем питается?</h3>
+            <p>Морковкой, оладушками и вниманием. Если не гладить хотя бы раз в час — заметно грустнеет и становится чуть менее круглым.</p>
+          </article>
+          <article class="fact fact-mint reveal">
+            <span class="fact-num" aria-hidden="true">03</span>
+            <span class="fact-emoji" aria-hidden="true">🛌</span>
+            <h3>Где обитает?</h3>
+            <p>На Pinterest, в тёплых пледовых норах и на рабочих столах в качестве обоев. Особенно любит сворачиваться клубочком в лотке с печеньем.</p>
+          </article>
+          <article class="fact fact-lav reveal">
+            <span class="fact-num" aria-hidden="true">04</span>
+            <span class="fact-emoji" aria-hidden="true">🔊</span>
+            <h3>Как разговаривает?</h3>
+            <p>«Мур-прыг» и «мяу-скок». В особо счастливые моменты издаёт короткое «пух» и начинает вибрировать от удовольствия.</p>
+          </article>
+          <article class="fact fact-coral reveal">
+            <span class="fact-num" aria-hidden="true">05</span>
+            <span class="fact-emoji" aria-hidden="true">🍩</span>
+            <h3>Почему такой пухлый?</h3>
+            <p>Это не лишний вес, а стратегический запас милоты на зиму. Чем круглее котозай — тем больше любви помещается внутри.</p>
+          </article>
+          <article class="fact fact-blue reveal">
+            <span class="fact-num" aria-hidden="true">06</span>
+            <span class="fact-emoji" aria-hidden="true">🤝</span>
+            <h3>Как подружиться?</h3>
+            <p>Протяни морковку, скажи «кис-кис-прыг» и не делай резких движений. Через минуту он уже будет спать у тебя на коленях.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CTA ======================= -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta reveal">
+          <span class="cta-glow g1" aria-hidden="true"></span>
+          <span class="cta-glow g2" aria-hidden="true"></span>
+          <span class="cta-float f1" aria-hidden="true">🐰</span>
+          <span class="cta-float f2" aria-hidden="true">🥕</span>
+          <span class="cta-float f3" aria-hidden="true">🐾</span>
+          <span class="cta-float f4" aria-hidden="true">💛</span>
+          <div class="cta-copy">
+            <span class="eyebrow eyebrow-invert">Порция милоты</span>
+            <h2>Ещё одну порцию милоты?</h2>
+            <p>Нажми на кнопку — вселенная выдаст случайного котозайца. Проверено: помогает от плохого настроения.</p>
+          </div>
+          <div class="cta-actions">
+            <button class="btn btn-sun btn-lg" id="randomCta" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c2 0 3.4 1 4.6 2.8l1.8 2.6c1.2 1.8 2.6 2.8 4.6 2.8H21M3 17h3.5c1.3 0 2.4-.4 3.3-1.2M14.2 9.2C15.1 8.4 16.2 8 17.5 8H21M18 4.5 21.5 8 18 11.5M18 12.5 21.5 16 18 19.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Случайный котозайец
+            </button>
+            <button class="btn btn-outline-light btn-lg" id="petBtn2" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="9" r="2.1" fill="currentColor"/><circle cx="12" cy="6.4" r="2.1" fill="currentColor"/><circle cx="17" cy="9" r="2.1" fill="currentColor"/><path d="M12 11c-3 0-5.4 2.2-5.4 4.7 0 1.7 1.3 2.8 3 2.8 1 0 1.7-.4 2.4-.4s1.4.4 2.4.4c1.7 0 3-1.1 3-2.8C17.4 13.2 15 11 12 11Z" fill="currentColor"/></svg>
+              Погладить
+            </button>
+            <p class="cta-pets">Уже поглажено: <b id="petCount">0</b> <span id="petWord">раз</span> 🐾</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= ПОДВАЛ ======================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand brand-footer" href="#top" aria-label="Котозайцы — наверх">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <ellipse cx="10.5" cy="21" rx="6" ry="13.5" transform="rotate(20 10.5 21)" fill="#FFB7CE"/>
+            <ellipse cx="37.5" cy="21" rx="6" ry="13.5" transform="rotate(-20 37.5 21)" fill="#FFB7CE"/>
+            <circle cx="24" cy="26.5" r="15.5" fill="#FF7A59"/>
+            <circle cx="18" cy="25" r="2.3" fill="#2A1F35"/>
+            <circle cx="30" cy="25" r="2.3" fill="#2A1F35"/>
+            <path d="M21.25 30.2q2.6 3.1 5.2 0" fill="none" stroke="#2A1F35" stroke-width="1.9" stroke-linecap="round"/>
+            <ellipse cx="13.8" cy="30.6" rx="2.6" ry="1.5" fill="#FFD0DC"/>
+            <ellipse cx="34.2" cy="30.6" rx="2.6" ry="1.5" fill="#FFD0DC"/>
+          </svg>
+        </span>
+        <span class="brand-text">Котозайцы<small>мур-прыг</small></span>
+      </a>
+      <p class="footer-note">38 пушистых котозайцев · 7 настроений · 1 бесконечная милота.<br>Фото найдены на Pinterest по запросу «котозайцы» и принадлежат их авторам. Сделано с 💛 и пушистыми лапками.</p>
+      <a class="to-top" href="#top" aria-label="Наверх">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ======================= ЛАЙТБОКС ======================= -->
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lb-backdrop" data-close></div>
+    <div class="lb-dialog" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-describedby="lbDesc">
+      <button class="lb-close" type="button" data-close aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+
+      <div class="lb-stage">
+        <figure class="lb-media" id="lbMedia">
+          <img id="lbImg" alt="">
+        </figure>
+        <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Предыдущее фото">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Следующее фото">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <aside class="lb-info">
+        <div class="lb-counter" id="lbCounter">01 / 38</div>
+        <h2 id="lbTitle"></h2>
+        <p id="lbDesc"></p>
+        <div class="lb-tags" id="lbTags"></div>
+        <div class="lb-actions">
+          <button class="btn btn-primary like-big" id="lbLike" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.4-9.3C1.3 7.9 3.2 4.5 6.6 4.5c2 0 3.7 1.1 4.6 2.7l.8 1.4.8-1.4c.9-1.6 2.6-2.7 4.6-2.7 3.4 0 5.3 3.4 4 6.7-1.9 4.7-9.4 9.3-9.4 9.3Z" fill="currentColor"/></svg>
+            <span id="lbLikeText">В любимчики</span>
+            <b id="lbLikes">0</b>
+          </button>
+          <button class="btn btn-ghost" id="lbShuffle" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c2 0 3.4 1 4.6 2.8l1.8 2.6c1.2 1.8 2.6 2.8 4.6 2.8H21M3 17h3.5c1.3 0 2.4-.4 3.3-1.2M14.2 9.2C15.1 8.4 16.2 8 17.5 8H21M18 4.5 21.5 8 18 11.5M18 12.5 21.5 16 18 19.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Случайный
+          </button>
+        </div>
+        <p class="lb-hint">Листай <kbd>←</kbd> <kbd>→</kbd> на клавиатуре · <kbd>Esc</kbd> — закрыть</p>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ======================= ТОСТ ======================= -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
