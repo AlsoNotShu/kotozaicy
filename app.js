@@ -102,11 +102,11 @@
 
   // Общий счётчик лайков: «кладовая» на getpantry.cloud (как подключить — см. README, «Общие лайки»).
   // Пока ID пустой, сердечки работают как раньше — только в этом браузере.
-  const LIKES_PANTRY_ID = '';
+  const LIKES_PANTRY_ID = '5a15f42c-56bb-4b60-8039-e903f7bbca87';
   const LIKES_API = /^[a-z0-9-]{8,64}$/i.test(LIKES_PANTRY_ID)
     ? `https://getpantry.cloud/apiv1/pantry/${encodeURIComponent(LIKES_PANTRY_ID)}/basket/likes`
     : '';
-  const LIKES_TIMEOUT_MS = 8000;
+  const LIKES_TIMEOUT_MS = 10000;
   const LIKES_REFRESH_MS = 60000;
   const LIKES_MAX = 1000000;
 
@@ -330,7 +330,7 @@
       });
       if (res.status === 429 && retry) {
         // у Pantry лимит 2 запроса в секунду — подождём и повторим
-        await new Promise((resolve) => window.setTimeout(resolve, 1100));
+        await new Promise((resolve) => window.setTimeout(resolve, 1500));
         return likesFetch(method, body, false);
       }
       if (!res.ok) {
@@ -342,7 +342,16 @@
         throw err;
       }
       const text = await res.text();
-      try { return text ? JSON.parse(text) : {}; } catch { return {}; }
+      let data = null;
+      try { data = text ? JSON.parse(text) : {}; } catch { data = null; }
+      if (!data || typeof data !== 'object' || Array.isArray(data)) {
+        // Сервис иногда отвечает текстом «Please try again later» — это не пустой счётчик, а сбой.
+        const err = new Error('likes: bad response');
+        err.status = res.status;
+        err.info = null;
+        throw err;
+      }
+      return data;
     } finally {
       window.clearTimeout(timer);
     }
