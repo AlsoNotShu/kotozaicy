@@ -93,7 +93,22 @@
   const PHOTOS = PHOTOS_BASE.concat(loadExtraPhotos());
   const TOTAL = PHOTOS.length;
   const HEART_PATH = 'M12 20.5s-7.5-4.6-9.4-9.3C1.3 7.9 3.2 4.5 6.6 4.5c2 0 3.7 1.1 4.6 2.7l.8 1.4.8-1.4c.9-1.6 2.6-2.7 4.6-2.7 3.4 0 5.3 3.4 4 6.7-1.9 4.7-9.4 9.3-9.4 9.3Z';
-  const STORAGE = { likes: 'kotozaicy:likes:v1', theme: 'kotozaicy:theme', pets: 'kotozaicy:pets' };
+  const STORAGE = {
+    likes: 'kotozaicy:likes:v1',
+    likesApplied: 'kotozaicy:likes:applied:v1',
+    theme: 'kotozaicy:theme',
+    pets: 'kotozaicy:pets',
+  };
+
+  // Общий счётчик лайков: «кладовая» на getpantry.cloud (как подключить — см. README, «Общие лайки»).
+  // Пока ID пустой, сердечки работают как раньше — только в этом браузере.
+  const LIKES_PANTRY_ID = '';
+  const LIKES_API = /^[a-z0-9-]{8,64}$/i.test(LIKES_PANTRY_ID)
+    ? `https://getpantry.cloud/apiv1/pantry/${encodeURIComponent(LIKES_PANTRY_ID)}/basket/likes`
+    : '';
+  const LIKES_TIMEOUT_MS = 8000;
+  const LIKES_REFRESH_MS = 60000;
+  const LIKES_MAX = 1000000;
 
   /* ---------- Утилиты ---------- */
 
@@ -124,6 +139,15 @@
     } catch { return new Set(); }
   }
   function saveLiked() { store.set(STORAGE.likes, JSON.stringify([...state.liked])); }
+
+  // Лайки, чей «+1» уже учтён в общем счётчике (нужно, чтобы не задвоить свой лайк).
+  function loadApplied() {
+    try {
+      const raw = JSON.parse(store.get(STORAGE.likesApplied) || '[]');
+      return new Set((Array.isArray(raw) ? raw : []).map(Number).filter((n) => PHOTOS.some((p) => p.id === n)));
+    } catch { return new Set(); }
+  }
+  function saveApplied() { store.set(STORAGE.likesApplied, JSON.stringify([...state.applied])); }
 
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -158,7 +182,14 @@
 
   /* ---------- Состояние ---------- */
 
-  const state = { filter: 'all', query: '', liked: loadLiked() };
+  const state = {
+    filter: 'all',
+    query: '',
+    liked: loadLiked(),
+    applied: loadApplied(),
+    confirmed: {},
+    sharedOn: false,
+  };
   let lbIndex = -1;
   let lastFocus = null;
   let toastTimer = 0;
@@ -171,7 +202,14 @@
   const searchInput = $('#searchInput');
   const chips = $$('.chip[data-filter]');
 
-  const likesOf = (p) => p.likes + (state.liked.has(p.id) ? 1 : 0);
+  const likesOf = (p) => {
+    if (!state.sharedOn) return p.likes + (state.liked.has(p.id) ? 1 : 0);
+    const confirmed = state.confirmed[p.id] || 0;
+    // если сердечко уже нажато, а общий счётчик ещё не знает про наш +1 (или наоборот) —
+    // показываем оптимистичную цифру, пока запрос в пути
+    const local = (state.liked.has(p.id) ? 1 : 0) - (state.applied.has(p.id) ? 1 : 0);
+    return p.likes + Math.max(0, confirmed + local);
+  };
 
   function matches(p) {
     if (state.filter === 'liked') {
@@ -259,12 +297,179 @@
     if (lbIndex >= 0 && PHOTOS[lbIndex].id === id) syncLbLike();
   }
 
+  /* ---------- Общие лайки (getpantry.cloud) ---------- */
+
+  let likeQueue = Promise.resolve();
+  let likeQueueSize = 0;
+  let sharedRefreshing = null;
+  let lastSharedFetch = 0;
+  const likeRevs = new Map();
+
+  function cleanCounts(raw) {
+    const out = {};
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+    Object.keys(raw).forEach((key) => {
+      if (!/^\d+$/.test(key)) return;
+      const n = Number(raw[key]);
+      if (!Number.isFinite(n) || n <= 0) return;
+      out[key] = Math.min(LIKES_MAX, Math.floor(n));
+    });
+    return out;
+  }
+
+  async function likesFetch(method, body, retry = true) {
+    const ctl = new AbortController();
+    const timer = window.setTimeout(() => ctl.abort(), LIKES_TIMEOUT_MS);
+    try {
+      const res = await fetch(`${LIKES_API}?_=${Date.now()}`, {
+        method,
+        cache: 'no-store',
+        signal: ctl.signal,
+        headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+        body: body === undefined ? undefined : JSON.stringify(body),
+      });
+      if (res.status === 429 && retry) {
+        // у Pantry лимит 2 запроса в секунду — подождём и повторим
+        await new Promise((resolve) => window.setTimeout(resolve, 1100));
+        return likesFetch(method, body, false);
+      }
+      if (!res.ok) {
+        let info = null;
+        try { info = await res.json(); } catch { /* not json */ }
+        const err = new Error(`likes ${res.status}`);
+        err.status = res.status;
+        err.info = info;
+        throw err;
+      }
+      const text = await res.text();
+      try { return text ? JSON.parse(text) : {}; } catch { return {}; }
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+
+  function basketMissing(err) {
+    const details = String((err && err.info && err.info.details) || '');
+    return !!(err && err.status === 400 && err.info && err.info.error === 'Could not get basket'
+      && /does not exist/i.test(details) && !/pantry/i.test(details));
+  }
+
+  async function likesRead() {
+    try {
+      return cleanCounts(await likesFetch('GET'));
+    } catch (err) {
+      if (basketMissing(err)) return {};
+      throw err;
+    }
+  }
+
+  async function likesWrite(data) {
+    try {
+      return cleanCounts(await likesFetch('PUT', data));
+    } catch (err) {
+      if (err.status !== 400) throw err;
+      // корзины ещё нет — создаём её первым лайком
+      try {
+        return cleanCounts(await likesFetch('POST', data));
+      } catch (err2) {
+        // возможно, её уже создал другой посетитель — пробуем ещё раз обновить
+        return cleanCounts(await likesFetch('PUT', data));
+      }
+    }
+  }
+
+  function syncAllLikes() {
+    PHOTOS.forEach((p) => syncLikeUI(p.id));
+  }
+
+  // Все изменения уходят на сервер по очереди: так GET + PUT не перебивают друг друга.
+  function queueLikeSync(id, { soft = false } = {}) {
+    if (!LIKES_API) return Promise.resolve();
+    likeQueueSize += 1;
+    const task = likeQueue.catch(() => {}).then(() => syncOneLike(id, { soft })).finally(() => {
+      likeQueueSize -= 1;
+    });
+    likeQueue = task;
+    return task;
+  }
+
+  async function syncOneLike(id, { soft = false } = {}) {
+    if (!state.sharedOn || !PHOTOS.some((p) => p.id === id)) return;
+    const rev = likeRevs.get(id) || 0;
+    const desired = state.liked.has(id);
+    const applied = state.applied.has(id);
+    if (desired === applied) return;
+    try {
+      const latest = await likesRead();
+      const next = { ...latest };
+      const target = Math.max(0, (latest[id] || 0) + (desired ? 1 : -1));
+      // ноль тоже отправляем явно: Pantry не удаляет ключи, а перезаписывает значением
+      next[id] = target;
+      state.confirmed = await likesWrite(next);
+      if (desired) state.applied.add(id); else state.applied.delete(id);
+      saveApplied();
+      syncAllLikes();
+    } catch (err) {
+      if (soft) return;
+      if ((likeRevs.get(id) || 0) !== rev) return; // уже есть более новое нажатие — его разберёт своя задача
+      // откатываем сердечко к состоянию, которое подтверждено общим счётчиком
+      if (applied) state.liked.add(id); else state.liked.delete(id);
+      saveLiked();
+      syncAllLikes();
+      updateChipCounts();
+      if (state.filter === 'liked') renderGallery();
+      toast(desired
+        ? 'Не получилось поставить лайк — проверьте соединение и попробуйте ещё раз'
+        : 'Не получилось убрать лайк — проверьте соединение и попробуйте ещё раз');
+    }
+  }
+
+  function reconcileShared(counts) {
+    // если в общем счётчике для нашего «применённого» лайка стало 0 — значит, его там нет
+    let healed = false;
+    [...state.applied].forEach((id) => {
+      if (!(counts[id] > 0)) { state.applied.delete(id); healed = true; }
+    });
+    if (healed) saveApplied();
+    const pending = new Set();
+    PHOTOS.forEach((p) => {
+      if (state.liked.has(p.id) !== state.applied.has(p.id)) pending.add(p.id);
+    });
+    return pending;
+  }
+
+  async function refreshSharedLikes({ initial = false, force = false } = {}) {
+    if (!LIKES_API) return;
+    if (sharedRefreshing) return sharedRefreshing;
+    if (likeQueueSize > 0) return;
+    if (!initial && !force && Date.now() - lastSharedFetch < 10000) return;
+    sharedRefreshing = (async () => {
+      try {
+        const counts = await likesRead();
+        lastSharedFetch = Date.now();
+        state.confirmed = counts;
+        state.sharedOn = true;
+        const pending = reconcileShared(counts);
+        syncAllLikes();
+        pending.forEach((id) => queueLikeSync(id, { soft: true }));
+      } catch (err) {
+        // Сервис недоступен: если ещё не подключились — молча работаем как раньше, только в этом браузере.
+      } finally {
+        sharedRefreshing = null;
+      }
+    })();
+    return sharedRefreshing;
+  }
+
   function toggleLike(id, { fromCard = false, silent = false } = {}) {
     const liked = !state.liked.has(id);
     if (liked) state.liked.add(id); else state.liked.delete(id);
+    likeRevs.set(id, (likeRevs.get(id) || 0) + 1);
     saveLiked();
     syncLikeUI(id, fromCard || liked);
     updateChipCounts();
+
+    if (state.sharedOn) queueLikeSync(id);
 
     if (state.filter === 'liked' && !liked) {
       window.setTimeout(() => {
@@ -430,6 +635,7 @@
     if (index < 0) return;
     if (lightbox.hidden) lastFocus = document.activeElement;
     populateLightbox(index);
+    if (LIKES_API) refreshSharedLikes();
     lightbox.hidden = false;
     document.body.classList.add('lb-open');
     lbDialog.style.animation = 'none';
@@ -737,6 +943,28 @@
   updateChipCounts();
   renderDaily(dailyForToday());
   updatePetCounter();
+
+  // Общие лайки: подтягиваем счётчики и обновляем их, пока вкладка открыта.
+  if (LIKES_API) {
+    refreshSharedLikes({ initial: true });
+    window.setInterval(() => {
+      if (document.visibilityState === 'visible') refreshSharedLikes();
+    }, LIKES_REFRESH_MS);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') refreshSharedLikes();
+    });
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE.likes) {
+        state.liked = loadLiked();
+        syncAllLikes();
+        updateChipCounts();
+        if (state.filter === 'liked') renderGallery();
+      } else if (e.key === STORAGE.likesApplied) {
+        state.applied = loadApplied();
+        syncAllLikes();
+      }
+    });
+  }
 
   // Прямая ссылка на фото: ?photo=<id> (такие ссылки бот оставляет в заявках)
   try {
