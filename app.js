@@ -100,11 +100,12 @@
     pets: 'kotozaicy:pets',
   };
 
-  // Общий счётчик лайков: «кладовая» на getpantry.cloud (как подключить — см. README, «Общие лайки»).
-  // Пока ID пустой, сердечки работают как раньше — только в этом браузере.
-  const LIKES_PANTRY_ID = '5a15f42c-56bb-4b60-8039-e903f7bbca87';
-  const LIKES_API = /^[a-z0-9-]{8,64}$/i.test(LIKES_PANTRY_ID)
-    ? `https://getpantry.cloud/apiv1/pantry/${encodeURIComponent(LIKES_PANTRY_ID)}/basket/likes`
+  // Общий счётчик лайков: Firebase Realtime Database (как подключить — см. README, «Общие лайки»).
+  // Пока адрес базы пустой, сердечки работают как раньше — только в этом браузере.
+  const LIKES_DB_URL = '';
+  const LIKES_DB = String(LIKES_DB_URL).trim().replace(/\/+$/, '');
+  const LIKES_BASE = /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(firebaseio\.com|firebasedatabase\.app)$/i.test(LIKES_DB)
+    ? `${LIKES_DB}/likes`
     : '';
   const LIKES_TIMEOUT_MS = 10000;
   const LIKES_REFRESH_MS = 60000;
@@ -297,7 +298,7 @@
     if (lbIndex >= 0 && PHOTOS[lbIndex].id === id) syncLbLike();
   }
 
-  /* ---------- Общие лайки (getpantry.cloud) ---------- */
+  /* ---------- Общие лайки (Firebase Realtime Database, REST) ---------- */
 
   let likeQueue = Promise.resolve();
   let likeQueueSize = 0;
@@ -317,11 +318,11 @@
     return out;
   }
 
-  async function likesFetch(method, body, retry = true) {
+  async function likesFetch(url, method = 'GET', body, retry = true) {
     const ctl = new AbortController();
     const timer = window.setTimeout(() => ctl.abort(), LIKES_TIMEOUT_MS);
     try {
-      const res = await fetch(`${LIKES_API}?_=${Date.now()}`, {
+      const res = await fetch(url, {
         method,
         cache: 'no-store',
         signal: ctl.signal,
@@ -329,9 +330,9 @@
         body: body === undefined ? undefined : JSON.stringify(body),
       });
       if (res.status === 429 && retry) {
-        // у Pantry лимит 2 запроса в секунду — подождём и повторим
+        // слишком много запросов — подождём и повторим один раз
         await new Promise((resolve) => window.setTimeout(resolve, 1500));
-        return likesFetch(method, body, false);
+        return likesFetch(url, method, body, false);
       }
       if (!res.ok) {
         let info = null;
@@ -342,49 +343,23 @@
         throw err;
       }
       const text = await res.text();
-      let data = null;
-      try { data = text ? JSON.parse(text) : {}; } catch { data = null; }
-      if (!data || typeof data !== 'object' || Array.isArray(data)) {
-        // Сервис иногда отвечает текстом «Please try again later» — это не пустой счётчик, а сбой.
+      if (!text) return null;
+      try {
+        return JSON.parse(text);
+      } catch {
+        // Вместо JSON пришёл текст ошибки прокси/сервиса — это сбой, а не пустой счётчик.
         const err = new Error('likes: bad response');
         err.status = res.status;
         err.info = null;
         throw err;
       }
-      return data;
     } finally {
       window.clearTimeout(timer);
     }
   }
 
-  function basketMissing(err) {
-    const details = String((err && err.info && err.info.details) || '');
-    return !!(err && err.status === 400 && err.info && err.info.error === 'Could not get basket'
-      && /does not exist/i.test(details) && !/pantry/i.test(details));
-  }
-
   async function likesRead() {
-    try {
-      return cleanCounts(await likesFetch('GET'));
-    } catch (err) {
-      if (basketMissing(err)) return {};
-      throw err;
-    }
-  }
-
-  async function likesWrite(data) {
-    try {
-      return cleanCounts(await likesFetch('PUT', data));
-    } catch (err) {
-      if (err.status !== 400) throw err;
-      // корзины ещё нет — создаём её первым лайком
-      try {
-        return cleanCounts(await likesFetch('POST', data));
-      } catch (err2) {
-        // возможно, её уже создал другой посетитель — пробуем ещё раз обновить
-        return cleanCounts(await likesFetch('PUT', data));
-      }
-    }
+    return cleanCounts(await likesFetch(`${LIKES_BASE}.json`));
   }
 
   function syncAllLikes() {
@@ -393,7 +368,7 @@
 
   // Все изменения уходят на сервер по очереди: так GET + PUT не перебивают друг друга.
   function queueLikeSync(id, { soft = false } = {}) {
-    if (!LIKES_API) return Promise.resolve();
+    if (!LIKES_BASE) return Promise.resolve();
     likeQueueSize += 1;
     const task = likeQueue.catch(() => {}).then(() => syncOneLike(id, { soft })).finally(() => {
       likeQueueSize -= 1;
@@ -410,11 +385,17 @@
     if (desired === applied) return;
     try {
       const latest = await likesRead();
-      const next = { ...latest };
       const target = Math.max(0, (latest[id] || 0) + (desired ? 1 : -1));
-      // ноль тоже отправляем явно: Pantry не удаляет ключи, а перезаписывает значением
-      next[id] = target;
-      state.confirmed = await likesWrite(next);
+      const url = `${LIKES_BASE}/${encodeURIComponent(id)}.json`;
+      // Меняем только счётчик этого фото — остальные не трогаем.
+      const saved = target > 0 ? await likesFetch(url, 'PUT', target) : await likesFetch(url, 'DELETE');
+      const savedNum = Math.floor(Number(saved));
+      const now = target > 0
+        ? (Number.isFinite(savedNum) && savedNum > 0 ? Math.min(LIKES_MAX, savedNum) : target)
+        : 0;
+      const next = { ...latest };
+      if (now > 0) next[id] = now; else delete next[id];
+      state.confirmed = next;
       if (desired) state.applied.add(id); else state.applied.delete(id);
       saveApplied();
       syncAllLikes();
@@ -448,7 +429,7 @@
   }
 
   async function refreshSharedLikes({ initial = false, force = false } = {}) {
-    if (!LIKES_API) return;
+    if (!LIKES_BASE) return;
     if (sharedRefreshing) return sharedRefreshing;
     if (likeQueueSize > 0) return;
     if (!initial && !force && Date.now() - lastSharedFetch < 10000) return;
@@ -644,7 +625,7 @@
     if (index < 0) return;
     if (lightbox.hidden) lastFocus = document.activeElement;
     populateLightbox(index);
-    if (LIKES_API) refreshSharedLikes();
+    if (LIKES_BASE) refreshSharedLikes();
     lightbox.hidden = false;
     document.body.classList.add('lb-open');
     lbDialog.style.animation = 'none';
@@ -954,7 +935,7 @@
   updatePetCounter();
 
   // Общие лайки: подтягиваем счётчики и обновляем их, пока вкладка открыта.
-  if (LIKES_API) {
+  if (LIKES_BASE) {
     refreshSharedLikes({ initial: true });
     window.setInterval(() => {
       if (document.visibilityState === 'visible') refreshSharedLikes();
