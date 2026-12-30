@@ -154,7 +154,14 @@
             <span class="eyebrow-plain">Галерея милоты</span>
             <h2>Выбирай своего <span class="hl hl-yellow">котозайца</span></h2>
           </div>
-          <p class="section-sub">Нажми на фото, чтобы рассмотреть поближе. Сердечко — чтобы не потерять любимчика. <span class="hand">А их тут уже целых <span data-kz-total>38</span>!</span></p>
+          <div class="section-side">
+            <p class="section-sub">Нажми на фото, чтобы рассмотреть поближе. Сердечко — чтобы не потерять любимчика. <span class="hand">А их тут уже целых <span data-kz-total>38</span>!</span></p>
+            <label class="search" for="searchInput">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              <input id="searchInput" type="search" placeholder="Найти котозайца…" autocomplete="off" aria-label="Поиск по галерее">
+              <kbd aria-hidden="true">/</kbd>
+            </label>
+          </div>
         </div>
 
         <div class="gallery-bar reveal">
@@ -172,12 +179,6 @@
               Любимчики <span class="chip-n" data-n="liked">0</span>
             </button>
           </div>
-
-          <label class="search" for="searchInput">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-            <input id="searchInput" type="search" placeholder="Найти котозайца…" autocomplete="off" aria-label="Поиск по галерее">
-            <kbd aria-hidden="true">/</kbd>
-          </label>
         </div>
 
         <div class="gallery-meta">
@@ -323,6 +324,29 @@
           </div>
           <p class="section-sub">Нашёл или сгенерировал нового серого пухляша с лопоухими ушками? Загружай фото, придумывай имя и подпись — после модерации он поселится в галерее. <span class="hand">Вдруг именно твоего тут не хватает!</span></p>
         </div>
+
+        <ol class="how-strip reveal" aria-label="Как котозайец попадает в галерею">
+          <li class="how-step">
+            <span class="how-num" aria-hidden="true">1</span>
+            <span class="how-ico" aria-hidden="true">📸</span>
+            <span class="how-text"><strong>Загрузи фото</strong><small>серого пухляша с ушками</small></span>
+          </li>
+          <li class="how-step">
+            <span class="how-num" aria-hidden="true">2</span>
+            <span class="how-ico" aria-hidden="true">✏️</span>
+            <span class="how-text"><strong>Придумай имя</strong><small>и пару слов о характере</small></span>
+          </li>
+          <li class="how-step">
+            <span class="how-num" aria-hidden="true">3</span>
+            <span class="how-ico" aria-hidden="true">🚀</span>
+            <span class="how-text"><strong>Отправь заявку</strong><small>через GitHub — это бесплатно</small></span>
+          </li>
+          <li class="how-step">
+            <span class="how-num" aria-hidden="true">4</span>
+            <span class="how-ico" aria-hidden="true">🎉</span>
+            <span class="how-text"><strong>Жди в галерее</strong><small>после проверки модератором</small></span>
+          </li>
+        </ol>
 
         <div class="submit-grid reveal">
           <form class="submit-card" id="submitForm" novalidate>
@@ -485,26 +509,36 @@
 
   <!-- ======================= ПОДВАЛ ======================= -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="brand brand-footer" href="#top" aria-label="Котозайцы — наверх">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 48 48" focusable="false">
-            <ellipse cx="10.5" cy="21" rx="6" ry="13.5" transform="rotate(20 10.5 21)" fill="#FFB7CE"/>
-            <ellipse cx="37.5" cy="21" rx="6" ry="13.5" transform="rotate(-20 37.5 21)" fill="#FFB7CE"/>
-            <circle cx="24" cy="26.5" r="15.5" fill="#FF7A59"/>
-            <circle cx="18" cy="25" r="2.3" fill="#2A1F35"/>
-            <circle cx="30" cy="25" r="2.3" fill="#2A1F35"/>
-            <path d="M21.25 30.2q2.6 3.1 5.2 0" fill="none" stroke="#2A1F35" stroke-width="1.9" stroke-linecap="round"/>
-            <ellipse cx="13.8" cy="30.6" rx="2.6" ry="1.5" fill="#FFD0DC"/>
-            <ellipse cx="34.2" cy="30.6" rx="2.6" ry="1.5" fill="#FFD0DC"/>
-          </svg>
-        </span>
-        <span class="brand-text">Котозайцы<small>мур-прыг</small></span>
-      </a>
-      <p class="footer-note"><span data-kz-total>38</span> пушистых котозайцев · 7 настроений · 1 бесконечная милота.<br>Фото найдены на Pinterest по запросу «котозайцы» и принадлежат их авторам. Присланные посетителями фото публикуются после модерации. Сделано с 💛 и пушистыми лапками.</p>
-      <a class="to-top" href="#top" aria-label="Наверх">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
+    <div class="container">
+      <div class="footer-inner">
+        <a class="brand brand-footer" href="#top" aria-label="Котозайцы — наверх">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" focusable="false">
+              <ellipse cx="10.5" cy="21" rx="6" ry="13.5" transform="rotate(20 10.5 21)" fill="#FFB7CE"/>
+              <ellipse cx="37.5" cy="21" rx="6" ry="13.5" transform="rotate(-20 37.5 21)" fill="#FFB7CE"/>
+              <circle cx="24" cy="26.5" r="15.5" fill="#FF7A59"/>
+              <circle cx="18" cy="25" r="2.3" fill="#2A1F35"/>
+              <circle cx="30" cy="25" r="2.3" fill="#2A1F35"/>
+              <path d="M21.25 30.2q2.6 3.1 5.2 0" fill="none" stroke="#2A1F35" stroke-width="1.9" stroke-linecap="round"/>
+              <ellipse cx="13.8" cy="30.6" rx="2.6" ry="1.5" fill="#FFD0DC"/>
+              <ellipse cx="34.2" cy="30.6" rx="2.6" ry="1.5" fill="#FFD0DC"/>
+            </svg>
+          </span>
+          <span class="brand-text">Котозайцы<small>мур-прыг</small></span>
+        </a>
+        <div class="footer-mid">
+          <p class="footer-note"><span data-kz-total>38</span> пушистых котозайцев · 7 настроений · 1 бесконечная милота.<br>Фото найдены на Pinterest по запросу «котозайцы» и принадлежат их авторам. Присланные посетителями фото публикуются после модерации. Сделано с 💛 и пушистыми лапками.</p>
+          <nav class="footer-nav" aria-label="Навигация в подвале">
+            <a href="#gallery">Галерея</a>
+            <a href="#daily">Котозайц дня</a>
+            <a href="#about">О котозайцах</a>
+            <a href="#submit">Прислать своего</a>
+          </nav>
+        </div>
+        <a class="to-top" href="#top" aria-label="Наверх">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5m0 0-6 6m6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
     </div>
   </footer>
 
