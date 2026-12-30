@@ -1,0 +1,17 @@
+name: runner-check
+
+on:
+  push:
+    paths:
+      - '.github/workflows/runner-check.yml'
+  workflow_dispatch:
+
+jobs:
+  probe-2204:
+    runs-on: ubuntu-22.04
+    steps:
+      - run: echo "runner 22.04 ok"
+  probe-latest:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "runner latest ok"
